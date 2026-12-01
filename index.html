@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DIOR | Luxury Fashion</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff;
+    color: #111;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #eee;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.logo {
+    font-family: "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #111;
+}
+
+/* QR CODE */
+
+.qr-code {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.qr-code img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.qr-code span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #777;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #999;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #111;
+    padding: 7px 0;
+}
+
+.search-box input {
+    width: 125px;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    padding: 5px;
+}
+
+.search-box button {
+    background: none;
+    color: #111;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.search-box button:hover {
+    color: #888;
+}
+
+/* SEARCH MESSAGE */
+
+#searchMessage {
+    text-align: center;
+    color: #777;
+    padding: 15px;
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 8%;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-tag {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #888;
+}
+
+.hero h1 {
+    font-family: "Times New Roman", serif;
+    font-size: 68px;
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    font-style: italic;
+    color: #888;
+}
+
+.hero p {
+    color: #666;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 30px;
+    max-width: 450px;
+}
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 550px;
+    object-fit: cover;
+}
+
+/* BUTTON */
+
+.main-button {
+    background: #111;
+    color: white;
+    padding: 15px 35px;
+    border: 1px solid #111;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: white;
+    color: #111;
+}
+
+/* COLLECTION */
+
+.section {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-family: "Times New Roman", serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.card {
+    background: #f7f7f7;
+    padding: 50px 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: #eee;
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-family: "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about {
+    background: #f7f7f7;
+}
+
+.about-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.about-content p {
+    color: #666;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.contact p {
+    color: #777;
+    margin: 20px 0 30px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111;
+    color: white;
+    padding: 45px 8%;
+    text-align: center;
+    line-height: 2;
+}
+
+footer h3 {
+    font-family: "Times New Roman", serif;
+    font-size: 30px;
+    letter-spacing: 7px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .header-right {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 8%;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section h2 {
+        font-size: 34px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo-area">
+
+        <div class="logo">DIOR</div>
+
+        <div class="qr-code">
+            <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=DIOR"
+                alt="DIOR QR Code"
+            >
+            
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#collection">COLLECTION</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
+            <a href="login.html">LOGIN</a>
+        </nav>
+
+        <form class="search-box" id="searchForm">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search..."
+                aria-label="Search collection"
+            >
+
+            <button type="submit" aria-label="Search">⌕</button>
+
+        </form>
+
+    </div>
+
+</header>
+
+<p id="searchMessage" role="status"></p>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">THE WORLD OF DIOR</span>
+
+        <h1>
+            Elegance<br>
+            <span>is an Art.</span>
+        </h1>
+
+        <p>
+            Discover a world of timeless elegance,
+            exceptional creativity and refined style.
+            Experience beauty beyond fashion.
+        </p>
+
+        <button class="main-button" onclick="welcome()">
+            DISCOVER MORE
+        </button>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1000"
+            alt="Fashion editorial"
+        >
+
+    </div>
+
+</section>
+
+<!-- COLLECTION -->
+
+<section class="section" id="collection">
+
+    <h2>Discover Our World</h2>
+
+    <p class="section-description">
+        Explore elegance, beauty and timeless creativity.
+    </p>
+
+    <div class="cards">
+
+        <div class="card" data-search="fashion clothes style clothing">
+            <h3>Fashion</h3>
+            <p>
+                Discover refined designs
+                and timeless style.
+            </p>
+        </div>
+
+        <div class="card" data-search="beauty cosmetics makeup">
+            <h3>Beauty</h3>
+            <p>
+                Explore a world of beauty
+                and sophistication.
+            </p>
+        </div>
+
+        <div class="card" data-search="accessories bags jewelry">
+            <h3>Accessories</h3>
+            <p>
+                Discover details that
+                define elegance.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="about-content">
+
+        <h2>The Art of Elegance</h2>
+
+        <p>
+            Inspired by the world of haute couture,
+            this independent design project celebrates
+            creativity, elegance and timeless style.
+
+            Discover a refined visual experience
+            inspired by luxury fashion.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>Get in Touch</h2>
+
+    <p>
+        Discover more about our world of elegance.
+    </p>
+
+    <button class="main-button" onclick="contactMessage()">
+        CONTACT US
+    </button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>DIOR</h3>
+
+    <p>Luxury & Elegance</p>
+
+    <p>© 2026 Independent Design Project.</p>
+
+</footer>
+
+<script>
+
+/* DISCOVER MORE */
+
+function welcome() {
+    document.getElementById("collection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* CONTACT */
+
+function contactMessage() {
+    alert("Thank you for your interest!");
+}
+
+/* SEARCH */
+
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const searchMessage = document.getElementById("searchMessage");
+const cards = document.querySelectorAll(".card");
+
+searchForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const searchValue = searchInput.value.trim().toLowerCase();
+
+    if (searchValue === "") {
+        searchMessage.style.display = "block";
+        searchMessage.textContent = "Please enter a search word.";
+        return;
+    }
+
+    let found = false;
+
+    cards.forEach(function(card) {
+
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const keywords = card.dataset.search.toLowerCase();
+
+        if (title.includes(searchValue) || keywords.includes(searchValue)) {
+            card.style.display = "block";
+            found = true;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    searchMessage.style.display = "block";
+
+    if (found) {
+
+        searchMessage.textContent = "Search results for: " + searchValue;
+
+        document.getElementById("collection").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } else {
+
+        searchMessage.textContent = "No results found for: " + searchValue;
+
+    }
+
+});
+
+/* RESET SEARCH */
+
+searchInput.addEventListener("input", function() {
+
+    if (searchInput.value.trim() === "") {
+
+        cards.forEach(function(card) {
+            card.style.display = "block";
+        });
+
+        searchMessage.style.display = "none";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
